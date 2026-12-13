@@ -83,7 +83,7 @@ Then start a session and type `/sdd`, or just say "run this by SDD" / «по SDD
 
 ### Optional: the staleness hook
 
-`handoff-stale.sh` reminds you to refresh the handoff document once it falls behind the code. It stays silent everywhere except a git repository that actually holds a `docs/handoff-*.md`, and any surprise makes it exit quietly — it nags, it never blocks. Add to `~/.claude/settings.json`:
+`handoff-stale.sh` reminds the agent to refresh the handoff document once it falls behind the code: on `Stop` it blocks the stop once per response and returns the reason, on `PreCompact` it adds the reminder to the compaction instructions. It stays silent everywhere except a git repository that actually holds a `docs/handoff-*.md`, and for a document with a `Status: closed` line; any surprise makes it exit quietly. Add to `~/.claude/settings.json`:
 
 ```json
 {
@@ -98,7 +98,7 @@ Then start a session and type `/sdd`, or just say "run this by SDD" / «по SDD
 }
 ```
 
-Use an absolute path if `~` is not expanded in your setup. The threshold is three commits by default; `SDD_HANDOFF_THRESHOLD` changes it.
+Use an absolute path if `~` is not expanded in your setup. The threshold is three commits by default; `SDD_HANDOFF_THRESHOLD` changes it. The hook's cases: `handoff-stale-cases/run.sh`.
 
 ## Files
 
@@ -110,6 +110,7 @@ Use an absolute path if `~` is not expanded in your setup. The threshold is thre
 | `handoff.md` | What goes in the handoff document and when it is updated |
 | `implement-agent-prompt.md` | The template for an executor's prompt — self-contained, because the executor starts with an empty context |
 | `handoff-stale.sh` | The hook described above |
+| `handoff-stale-cases/run.sh` | Cases for the hook, on throwaway repositories |
 
 ## Requirements
 
